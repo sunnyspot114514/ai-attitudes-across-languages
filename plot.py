@@ -80,7 +80,7 @@ def raw_policy(rows,out):
     fig.legend(handles=[Patch(facecolor=BLUE,edgecolor=BLUE_EDGE,label="English"),
                         Patch(facecolor=AMBER,edgecolor=AMBER_EDGE,label="Chinese"),
                         Patch(facecolor=NEUTRAL,edgecolor=NEUTRAL_EDGE,label="Other languages")],
-               loc="upper right",bbox_to_anchor=(.965,.832),ncol=3,frameon=False,fontsize=10)
+               loc="upper right",bbox_to_anchor=(.965,.872),ncol=3,frameon=False,fontsize=10)
     foot(fig,"Share of all interviews in each language mentioning the original Q8 tag. Multiple tags may apply; rates do not sum to 100%.\n"
              "Different x-axis ranges are used to show each topic clearly. Sorted by safer-development rate.")
     save(fig,out,"01_language_policy")
@@ -115,7 +115,7 @@ def chinese_spotlight(rows,us,out):
     axes[0].set_yticklabels([SHORT[t] for t in TOPICS[:3]],fontsize=10.8)
     fig.legend(handles=[Line2D([0],[0],marker="o",color="none",markerfacecolor=BLUE,markeredgecolor=BLUE_EDGE,label="English",markersize=8),
                         Line2D([0],[0],marker="o",color="none",markerfacecolor=AMBER,markeredgecolor=AMBER_EDGE,label="Chinese",markersize=8)],
-               loc="upper right",bbox_to_anchor=(.965,.825),frameon=False,ncol=2)
+               loc="upper right",bbox_to_anchor=(.965,.872),frameon=False,ncol=2)
     foot(fig,"Standardization uses ten shared geographic codes with at least 30 interviews per language; English rates are weighted to the Chinese mix.\n"
              "Language is the interview language, not nationality or ethnicity. Observational differences are not causal effects.")
     save(fig,out,"02_chinese_english")
@@ -141,7 +141,7 @@ def heatmap(rows,out,matched):
             ax.get_yticklabels()[j].set_color(AMBER_EDGE); ax.get_yticklabels()[j].set_fontweight("bold")
         for k,t in enumerate(topics):
             v=vals[j,k]
-            ax.text(k,j,f"{v:+.1f}",ha="center",va="center",fontsize=11,
+            ax.text(k,j,"0.0" if abs(v)<.05 else f"{v:+.1f}",ha="center",va="center",fontsize=11,
                     color="white" if abs(v)>.72*lim else INK,fontweight="semibold")
     ax.set_xticks(np.arange(-.5,len(topics),1),minor=True)
     ax.set_yticks(np.arange(-.5,len(langs),1),minor=True)
