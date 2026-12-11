@@ -1,0 +1,31 @@
+{
+  "interviews": 187098,
+  "unique_ids": 187098,
+  "languages": 82,
+  "tag_paths": 461,
+  "major_languages": 12,
+  "major_interviews": 180526,
+  "archive_sha256": "2718ccd6c9d3cb48b15e22f9b19ca7c68aa46b05144bb30dce9be6a4590042e2",
+  "major_language_threshold": 1000,
+  "common_support_threshold": 30,
+  "excluded_geo_codes": [
+    "",
+    "XD",
+    "XE",
+    "XG",
+    "XI",
+    "XZ"
+  ],
+  "chinese_overlap_codes": [
+    "AU",
+    "CA",
+    "DE",
+    "GB",
+    "JP",
+    "KR",
+    "MY",
+    "SG",
+    "TW",
+    "US"
+  ]
+}

@@ -1,0 +1,7 @@
+data/
+*.zip
+*.parquet
+*.jsonl
+__pycache__/
+.venv/
+.pytest_cache/
